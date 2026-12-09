@@ -3,17 +3,18 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { Activity, BarChart3, Boxes, BriefcaseBusiness, Building2, Calculator, ChartNoAxesCombined, CheckCircle2, ChevronDown, ClipboardList, CloudUpload, Database, Download, FileChartColumn, Gauge, HardHat, Landmark, Menu, Play, RefreshCw, Search, Settings2, ShieldAlert, Sparkles, X } from 'lucide-react'
+import { Activity, BarChart3, Boxes, BriefcaseBusiness, Building2, Calculator, ChartNoAxesCombined, CheckCircle2, ChevronDown, ClipboardList, CloudUpload, Database, Download, FileChartColumn, Gauge, HardHat, Landmark, Menu, Play, RefreshCw, Scale, Search, Settings2, ShieldAlert, Sparkles, X } from 'lucide-react'
 import type { ColumnDef } from '@tanstack/react-table'
 import { API_URL, calculate, getDemo } from './api'
 import type { BoqItem, Project, Quantity, Result } from './types'
 import { compactInr, inr, num } from './format'
 import { DataTable } from './components/Table'
 import { Cashflow, CostPareto, Gantt, RiskDistribution, ScenarioChart } from './components/Charts'
+import { EvidenceCaseStudy } from './components/EvidenceCaseStudy'
 import { Card, Metric, PageTitle, Status } from './components/Ui'
 
 const nav = [
-  ['overview','Executive Overview',Gauge],['configuration','Project Configuration',Building2],['quantities','Quantity Takeoff',Boxes],['boq','BOQ & Cost Estimation',Calculator],['schedule','Project Schedule',ClipboardList],['optimization','Resource Optimization',Activity],['risk','Risk Analysis',ShieldAlert],['evm','Earned Value Management',ChartNoAxesCombined],['financial','Financial Analytics',Landmark],['scenarios','Scenario Comparison',BarChart3],['recommendations','Management Recommendations',Sparkles],['reports','Reports',FileChartColumn],['settings','Data & Settings',Settings2],
+  ['overview','Executive Overview',Gauge],['evidence','Evidence Case Study',Scale],['configuration','Project Configuration',Building2],['quantities','Quantity Takeoff',Boxes],['boq','BOQ & Cost Estimation',Calculator],['schedule','Project Schedule',ClipboardList],['optimization','Resource Optimization',Activity],['risk','Risk Analysis',ShieldAlert],['evm','Earned Value Management',ChartNoAxesCombined],['financial','Financial Analytics',Landmark],['scenarios','Scenario Comparison',BarChart3],['recommendations','Management Recommendations',Sparkles],['reports','Reports',FileChartColumn],['settings','Data & Settings',Settings2],
 ] as const
 const projectSchema = z.object({ name:z.string().min(3), building_type:z.string(), location:z.string(), floors:z.coerce.number().min(1).max(30), floor_length_m:z.coerce.number().min(5), floor_width_m:z.coerce.number().min(5), structural_system:z.string(), methodology:z.string(), start_date:z.string(), target_days:z.coerce.number().min(30), budget_inr:z.coerce.number().positive(), workday_hours:z.coerce.number().min(4), working_days_per_week:z.coerce.number().min(1).max(7), labour_capacity:z.coerce.number().min(5), equipment_capacity:z.coerce.number().min(1), contingency_pct:z.coerce.number().min(0).max(30), currency:z.literal('INR') })
 type ProjectForm = z.output<typeof projectSchema>
@@ -40,6 +41,7 @@ export default function App(){
 
 function Page({page,data,onCalculate,calculating}:{page:string;data:Result;onCalculate:(v:ProjectForm)=>void;calculating:boolean}){
   if(page==='overview')return <Overview data={data}/>;
+  if(page==='evidence')return <EvidenceCaseStudy/>;
   if(page==='configuration')return <Configuration data={data} onCalculate={onCalculate} calculating={calculating}/>;
   if(page==='quantities')return <Quantities data={data}/>; if(page==='boq')return <Boq data={data}/>; if(page==='schedule')return <Schedule data={data}/>;
   if(page==='optimization')return <Optimization data={data}/>; if(page==='risk')return <Risk data={data}/>; if(page==='evm')return <Evm data={data}/>;

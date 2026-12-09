@@ -20,3 +20,17 @@ export type Result = {
   recommendations: { priority: string; problem: string; evidence: string; action: string; estimated_impact: string; assumption: string }[]
 }
 
+export type EvidenceCaseStudy = {
+  case_id: string;
+  title: string;
+  source: { publisher: string; report_title: string; report_period: string; report_page_url: string; report_pdf_url: string; case_locator: string };
+  facts: { project: string; location: string; award_cost_crore: number; revised_estimate_crore: number; paid_before_redesign_crore: number; work_complete_before_redesign_pct: number; initial_hfl_m: number; observed_flood_level_m: number; corrected_hfl_m: number; reported_delay_years: number; portfolio_works_audited: number; portfolio_works_delayed: number };
+  calculated: { cost_increase_crore: number; cost_growth_pct: number; initial_hfl_correction_m: number; observed_flood_above_initial_hfl_m: number; paid_share_of_award_pct: number; portfolio_delay_rate_pct: number };
+  release_control: { decision: 'HOLD'|'RELEASE'; unresolved_critical_gates: string[]; message: string; gates: { id: string; prerequisite: string; evidence_state: boolean; downstream_work: string; result: 'HOLD'|'PASS' }[] };
+  calculation_trace: string[];
+  consistency: { executions: number; all_outputs_identical: boolean; calculation_fingerprint: string; method: string };
+  warnings: { severity: string; signal: string; evidence: string; action: string }[];
+  timeline: { date: string; event: string; kind: string }[];
+  boundaries: string[];
+}
+

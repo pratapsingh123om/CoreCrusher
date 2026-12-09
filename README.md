@@ -12,6 +12,7 @@ BuildOpt is a production-oriented portfolio prototype for construction quantity 
 - PV, EV, AC, CPI, SPI and CPI-based EAC forecasts with denominator-safe calculations.
 - Cash flow, scenario comparisons and traceable rule-based management recommendations.
 - Excel and PDF reports generated from the same calculation payload used by the UI.
+- A versioned Nagar Ghat bridge evidence replay based on a published CAG audit, with visible arithmetic, release gates and a stable calculation fingerprint across repeated executions.
 
 ## Architecture
 
@@ -78,4 +79,5 @@ vercel.json            Vercel Services and same-origin routing configuration
 - Monte Carlo inputs are independent triangular distributions. Resource optimization is held fixed while CPM is recomputed per iteration.
 - Risk probabilities are conditional on model assumptions, not guaranteed real-world outcomes.
 - SPI is not translated directly into calendar delay.
+- The Nagar Ghat benchmark validates deterministic project-control behavior. It does not perform bridge structural or hydrology design and does not claim that the published overrun would certainly have been avoided.
 

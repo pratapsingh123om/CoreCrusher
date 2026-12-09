@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
+from app.case_studies import nagar_ghat_case_study
 from app.reports import excel_report, pdf_report
 from app.schemas import ProjectInput, RiskRequest, ScenarioRequest
 from app.service import calculate_project, demo_result
@@ -21,6 +22,10 @@ def health(): return {"status": "ok", "service": "buildopt-api"}
 
 @app.get("/api/demo")
 def get_demo(): return demo_result()
+
+
+@app.get("/api/case-studies/nagar-ghat")
+def get_nagar_ghat_case_study(): return nagar_ghat_case_study()
 
 
 @app.post("/api/calculate")
